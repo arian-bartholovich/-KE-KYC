@@ -1,0 +1,172 @@
+/*
+ * Bankvyn (ÅKE:s analysverktyg för handläggare).
+ * Ljus och lugn för långa läspass: serif för rubriker och aktens text, Inter för gränssnittet.
+ * Färg används bara för status: grön = ok/källa, orange = att utreda, röd = hög risk.
+ */
+.bank {
+  --bk-bg: #faf9f7;
+  --bk-side: #f3f2ee;
+  --bk-hover: #e9e8e3;
+  --bk-line: #e7e5df;
+  --bk-card: #ffffff;
+  --bk-soft: #f4f3ef;
+  --bk-ink: #1b1b19;
+  --bk-muted: #52514d; /* kontrast ca 7:1 mot bakgrunden (WCAG AA) */
+  --bk-faint: #6a6863; /* ca 5:1 */
+  --bk-green: #15803d; /* tydlig grön, kontrast ca 5:1 mot vitt */
+  --bk-green-bg: #dcf3e3;
+  --bk-orange: #9a4a0c;
+  --bk-orange-bg: #fbeadb;
+  --bk-red: #b42318;
+  --bk-red-bg: #fbe4e0;
+  --bk-text2: #3c3b38;
+  --bk-row: #faf9f6;
+  --bk-input: #ffffff;
+  --bk-cite: #e9e8e4;
+  --bk-cite-hover: #dcdad4;
+  --bk-line-strong: #c9c7c1;
+  --bk-bar: #cfccc4;
+  --bk-bar-dark: #a9a59b;
+  --bk-on-ink: #ffffff;
+  --bk-ink-hover: #33332f;
+  --bk-serif: 'Source Serif 4', 'Source Serif Pro', Georgia, serif;
+
+  background: var(--bk-bg);
+  color: var(--bk-ink);
+  font-family: Inter, system-ui, sans-serif;
+  color-scheme: light;
+  -webkit-font-smoothing: antialiased;
+}
+
+.bank .serif {
+  font-family: var(--bk-serif);
+  font-optical-sizing: auto;
+}
+
+.bank .bk-muted { color: var(--bk-muted); }
+.bank .bk-faint { color: var(--bk-faint); }
+
+/* Små versaletiketter: "DEL 1", "KONTROLL MOT LISTOR" */
+.bank .bk-label {
+  font-size: 12.5px;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--bk-muted);
+}
+
+.bank .bk-card {
+  background: var(--bk-card);
+  border: 1px solid var(--bk-line);
+  border-radius: 14px;
+}
+
+.bank .bk-soft {
+  background: var(--bk-soft);
+  border-radius: 12px;
+}
+
+/* Statusmärken till höger i listor */
+.bank .bk-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  white-space: nowrap;
+  border-radius: 999px;
+  padding: 5px 13px;
+  font-size: 15px;
+  font-weight: 600;
+}
+.bank .bk-tone-green { color: var(--bk-green); background: var(--bk-green-bg); }
+.bank .bk-tone-orange { color: var(--bk-orange); background: var(--bk-orange-bg); }
+.bank .bk-tone-red { color: var(--bk-red); background: var(--bk-red-bg); }
+.bank .bk-tone-gray { color: var(--bk-muted); background: var(--bk-soft); }
+
+/* Klickbar källa (lagrum): liten grå text med prickad understrykning, inga färgade piller */
+.bank .bk-chip {
+  display: inline;
+  padding: 0;
+  font-size: 14.5px;
+  font-weight: 400;
+  color: var(--bk-muted);
+  background: none;
+  text-decoration: underline dotted;
+  text-underline-offset: 4px;
+  transition: color 0.15s;
+}
+.bank .bk-chip:hover { color: var(--bk-ink); }
+
+/* Knappar */
+.bank .bk-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  border-radius: 10px;
+  padding: 10px 18px;
+  font-size: 15px;
+  font-weight: 500;
+  border: 1px solid var(--bk-line);
+  background: var(--bk-card);
+  color: var(--bk-ink);
+  transition: background-color 0.15s, border-color 0.15s;
+}
+.bank .bk-btn:hover { background: var(--bk-soft); }
+.bank .bk-btn-dark { background: var(--bk-ink); color: var(--bk-on-ink); border-color: var(--bk-ink); }
+.bank .bk-btn-dark:hover { background: var(--bk-ink-hover); }
+.bank .bk-btn:disabled { opacity: 0.45; pointer-events: none; }
+
+/* Fält i formuläret som går att klicka på */
+.bank .bk-field {
+  border: 1px solid transparent;
+  border-radius: 10px;
+  transition: background-color 0.15s, border-color 0.15s;
+}
+.bank .bk-field:hover { background: var(--bk-row); }
+.bank .bk-field[aria-current='true'] { background: var(--bk-soft); border-color: var(--bk-line); }
+
+.bank .bk-input {
+  width: 100%;
+  background: transparent;
+  outline: none;
+  font-size: 16px;
+}
+.bank .bk-input::placeholder { color: var(--bk-faint); }
+
+.bank .bk-scroll { scrollbar-width: thin; scrollbar-color: var(--bk-line-strong) transparent; }
+
+/* Utskrift: bara akten, vit sida */
+@media print {
+  @page { margin: 16mm; }
+  html, body, #root { background: #fff !important; height: auto !important; overflow: visible !important; }
+}
+
+/* ---------- Mörkt läge (växeln i bankvyns toppfält) ---------- */
+html[data-bank-theme='dark'] .bank {
+  --bk-bg: #141413;
+  --bk-side: #1a1a18;
+  --bk-hover: #2a2a27;
+  --bk-line: #2f2e2b;
+  --bk-line-strong: #46443f;
+  --bk-card: #1c1c1a;
+  --bk-soft: #252522;
+  --bk-ink: #ecebe6;
+  --bk-text2: #d3d1ca;
+  --bk-muted: #b0aea7; /* ca 8:1 mot korten */
+  --bk-faint: #95938c;
+  --bk-row: #222220;
+  --bk-input: #232321;
+  --bk-cite: #2e2d2a;
+  --bk-cite-hover: #3a3935;
+  --bk-bar: #4a4843;
+  --bk-bar-dark: #77746c;
+  --bk-on-ink: #141413;
+  --bk-ink-hover: #d4d3ce;
+  --bk-green: #6fdc98;
+  --bk-green-bg: #1c3326;
+  --bk-orange: #f2a865;
+  --bk-orange-bg: #3a2715;
+  --bk-red: #f29185;
+  --bk-red-bg: #3e1d19;
+  color-scheme: dark;
+}

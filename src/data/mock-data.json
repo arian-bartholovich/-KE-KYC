@@ -1,0 +1,367 @@
+{
+  "_info": "Hittepå-data för prototypen ÅKE. Lag- och paragrafhänvisningar är förenklade sammanfattningar och ska granskas av jurist innan något används på riktigt. AMLR-hänvisningarna kommer från projektets underlag och är inte kontrollerade.",
+  "officer": {
+    "name": "Sara Lindqvist",
+    "role": "Compliance",
+    "initials": "SL"
+  },
+  "rules": [
+    {
+      "id": "ptl-2-3",
+      "chip": "PTL 2 kap. 3 §",
+      "title": "Penningtvättslagen (2017:630) 2 kap. 3 § – Riskbedömning av kunden",
+      "type": "Lag",
+      "layer": "Svensk lag",
+      "summary": "Banken ska bedöma risken för penningtvätt hos varje kund, utifrån bland annat kundens verksamhet, produkter och var pengarna kommer ifrån."
+    },
+    {
+      "id": "ptl-3-7",
+      "chip": "PTL 3 kap. 7 §",
+      "title": "Penningtvättslagen (2017:630) 3 kap. 7 § – Identifiering och kontroll av identitet",
+      "type": "Lag",
+      "layer": "Svensk lag",
+      "summary": "Banken ska identifiera kunden och kontrollera identiteten med hjälp av handlingar eller uppgifter från en tillförlitlig och oberoende källa."
+    },
+    {
+      "id": "ptl-3-8",
+      "chip": "PTL 3 kap. 8 §",
+      "title": "Penningtvättslagen (2017:630) 3 kap. 8 § – Verklig huvudman",
+      "type": "Lag",
+      "layer": "Svensk lag",
+      "summary": "Banken ska ta reda på vem som i slutändan äger eller kontrollerar kunden, eller för vems räkning kunden agerar."
+    },
+    {
+      "id": "ptl-3-12",
+      "chip": "PTL 3 kap. 12 §",
+      "title": "Penningtvättslagen (2017:630) 3 kap. 12 § – Affärsförbindelsens syfte och art",
+      "type": "Lag",
+      "layer": "Svensk lag",
+      "summary": "Banken ska förstå varför kunden vill ha produkten och hur den ska användas, så att ovanliga transaktioner kan upptäckas senare."
+    },
+    {
+      "id": "ptl-3-16",
+      "chip": "PTL 3 kap. 16 §",
+      "title": "Penningtvättslagen (2017:630) 3 kap. 16 § – Skärpta åtgärder vid hög risk",
+      "type": "Lag",
+      "layer": "Svensk lag",
+      "summary": "Om risken är hög ska banken vidta skärpta åtgärder, till exempel ta reda på mer om varifrån pengarna kommer och följa upp kunden oftare."
+    },
+    {
+      "id": "ptl-3-21",
+      "chip": "PTL 3 kap. 21 §",
+      "title": "Penningtvättslagen (2017:630) 3 kap. 21 § – Person i politiskt utsatt ställning (PEP)",
+      "type": "Lag",
+      "layer": "Svensk lag",
+      "summary": "Banken ska ta reda på om kunden, en familjemedlem eller en känd medarbetare har en hög politisk eller statlig position."
+    },
+    {
+      "id": "fffs-2017-11",
+      "chip": "FFFS 2017:11",
+      "title": "Finansinspektionens föreskrifter och allmänna råd (FFFS 2017:11) om åtgärder mot penningtvätt och finansiering av terrorism",
+      "type": "Myndighetsföreskrift",
+      "layer": "FI:s föreskrifter",
+      "summary": "Finansinspektionen preciserar hur banker ska göra riskbedömningar, dokumentera kundkännedom och följa upp kunder."
+    },
+    {
+      "id": "eu-amld-13",
+      "chip": "AMLD art. 13",
+      "title": "Direktiv (EU) 2015/849, artikel 13 – Åtgärder för kundkännedom",
+      "type": "Lag",
+      "layer": "EU-regler",
+      "summary": "EU:s grundkrav på kundkännedom: identifiera kunden, verklig huvudman och affärsförbindelsens syfte, samt följa upp löpande."
+    },
+    {
+      "id": "eu-amld-18",
+      "chip": "AMLD art. 18",
+      "title": "Direktiv (EU) 2015/849, artikel 18 – Skärpta åtgärder för kundkännedom",
+      "type": "Lag",
+      "layer": "EU-regler",
+      "summary": "Vid högre risk, till exempel kopplingar till högrisktredjeländer, ska skärpta åtgärder vidtas."
+    },
+    {
+      "id": "eu-aiact-14",
+      "chip": "AI-förordningen art. 14",
+      "title": "Förordning (EU) 2024/1689 (AI-förordningen), artikel 14 – Mänsklig tillsyn",
+      "type": "Lag",
+      "layer": "EU-regler",
+      "summary": "AI-system med hög risk ska utformas så att människor effektivt kan övervaka dem och fatta det slutliga beslutet."
+    },
+    {
+      "id": "gdpr-5-1-c",
+      "chip": "GDPR art. 5.1 c",
+      "title": "Dataskyddsförordningen (EU) 2016/679, artikel 5.1 c – Uppgiftsminimering",
+      "type": "Lag",
+      "layer": "GDPR",
+      "summary": "Personuppgifter ska vara adekvata, relevanta och inte för omfattande i förhållande till ändamålet. Fråga bara det som behövs."
+    },
+    {
+      "id": "gdpr-22",
+      "chip": "GDPR art. 22",
+      "title": "Dataskyddsförordningen (EU) 2016/679, artikel 22 – Automatiserat individuellt beslutsfattande",
+      "type": "Lag",
+      "layer": "GDPR",
+      "summary": "En person har rätt att inte bli föremål för ett beslut som enbart grundas på automatiserad behandling och som påverkar personen i betydande grad."
+    },
+    {
+      "id": "kkl-12",
+      "chip": "KKL 2026:1011 3 kap. 14 §",
+      "title": "Konsumentkreditlag (2026:1011) 3 kap. 14 § – Kreditprövning",
+      "type": "Lag",
+      "layer": "Svensk lag",
+      "summary": "Innan kredit beviljas ska banken pröva om konsumenten har ekonomiska förutsättningar att fullgöra sina åtaganden.", "verify": true
+    },
+    {
+      "id": "bp-07",
+      "chip": "Bankpolicy BP-07",
+      "title": "Bankpolicy BP-07 – Arbetsgivaruppgifter",
+      "type": "Bankpolicy",
+      "layer": "Bankpolicy",
+      "summary": "Intern policy: banken har historiskt bett om arbetsgivarens namn och kontaktuppgifter. Inget lagkrav för vanliga privatkonton."
+    },
+    {
+      "id": "bp-12",
+      "chip": "Bankpolicy BP-12",
+      "title": "Bankpolicy BP-12 – Kontanthantering",
+      "type": "Bankpolicy",
+      "layer": "Bankpolicy",
+      "summary": "Intern policy: kunder med kontantintensiv verksamhet följs upp tätare. Bygger på bankens egen riskbedömning."
+    },
+    {
+      "id": "bp-15",
+      "chip": "Bankpolicy BP-15",
+      "title": "Bankpolicy BP-15 – Utlandsbetalningar",
+      "type": "Bankpolicy",
+      "layer": "Bankpolicy",
+      "summary": "Intern policy: förväntade utlandsbetalningar över 20 000 kr per månad flaggas för extra granskning."
+    },
+    { "id":"amlr-20-1-c", "chip":"AMLR art. 20.1 c", "title":"Förordning (EU) 2024/1624 (AMLR), artikel 20.1 c – Affärsförbindelsens syfte och art", "type":"Lag", "layer":"EU-regler", "summary":"Banken ska bedöma och vid behov ta in uppgifter om syftet med affärsförbindelsen och hur den är tänkt att användas.", "verify": true },
+    { "id":"amlr-20-2", "chip":"AMLR art. 20.2", "title":"Förordning (EU) 2024/1624 (AMLR), artikel 20.2 – Kundkännedom efter risk", "type":"Lag", "layer":"EU-regler", "summary":"Hur långt kundkännedomen går anpassas efter risken. Utlandsbetalningar och kontanter påverkar riskbedömningen.", "verify": true },
+    { "id":"amlr-25-1-a", "chip":"AMLR art. 25.1 a", "title":"Förordning (EU) 2024/1624 (AMLR), artikel 25.1 a – Vad kontot ska användas till", "type":"Lag", "layer":"EU-regler", "summary":"Banken ska ta in uppgifter om vad affärsförbindelsen ska användas till.", "verify": true },
+    { "id":"amlr-25-1-b", "chip":"AMLR art. 25.1 b", "title":"Förordning (EU) 2024/1624 (AMLR), artikel 25.1 b – Förväntad omfattning", "type":"Lag", "layer":"EU-regler", "summary":"Banken ska ta in uppgifter om förväntad omfattning, till exempel hur mycket pengar som sätts in och tas ut.", "verify": true },
+    { "id":"amlr-25-1-c", "chip":"AMLR art. 25.1 c", "title":"Förordning (EU) 2024/1624 (AMLR), artikel 25.1 c – Medlens ursprung", "type":"Lag", "layer":"EU-regler", "summary":"Banken ska ta in uppgifter om varifrån kundens pengar kommer.", "verify": true },
+    { "id":"amlr-20-1-b", "chip":"AMLR art. 20.1 b", "title":"Förordning (EU) 2024/1624 (AMLR), artikel 20.1 b – Verklig huvudman och egen räkning", "type":"Lag", "layer":"EU-regler", "summary":"Banken ska ta reda på om kunden agerar för egen räkning eller för någon annan, och vem som i slutändan står bakom.", "verify": true },
+    { "id":"amlr-20-1-g", "chip":"AMLR art. 20.1 g", "title":"Förordning (EU) 2024/1624 (AMLR), artikel 20.1 g – Politiskt utsatt ställning", "type":"Lag", "layer":"EU-regler", "summary":"Banken ska ta reda på om kunden, en familjemedlem eller en känd nära medarbetare har en viktig offentlig funktion.", "verify": true },
+    { "id":"amlr-42-46", "chip":"AMLR art. 42–46", "title":"Förordning (EU) 2024/1624 (AMLR), artiklarna 42–46 – Personer i politiskt utsatt ställning", "type":"Lag", "layer":"EU-regler", "summary":"Särskilda åtgärder för personer i politiskt utsatt ställning, deras familjemedlemmar och kända nära medarbetare, bland annat att ta reda på varifrån pengar och tillgångar kommer.", "verify": true },
+    { "id":"amlr-22-1-a", "chip":"AMLR art. 22.1 a", "title":"Förordning (EU) 2024/1624 (AMLR), artikel 22.1 a – Uppgifter om fysiska personer", "type":"Lag", "layer":"EU-regler", "summary":"Banken ska ta in uppgifter om kunden, bland annat födelseort och födelsedatum samt medborgarskap eller statslöshet.", "verify": true },
+    { "id":"lag-2015-911", "chip":"Lag 2015:911", "title":"Lag (2015:911) om identifiering av rapporteringspliktiga konton vid automatiskt utbyte av upplysningar om finansiella konton", "type":"Lag", "layer":"Svensk lag", "summary":"Banken ska ta reda på i vilka länder kontohavaren har skatterättslig hemvist, så att kontot kan rapporteras till rätt land." },
+    { "id":"lag-2015-62", "chip":"Lag 2015:62", "title":"Lag (2015:62) om identifiering av rapporteringspliktiga konton med anledning av FATCA-avtalet", "type":"Lag", "layer":"Svensk lag", "summary":"Banken ska ta reda på om kontohavaren är skattskyldig i USA." }
+  ],
+  "requirements": [
+    {
+      "id": "r-identity",
+      "label": "Identitet kontrollerad",
+      "mandatory": true,
+      "ruleIds": ["ptl-3-7", "eu-amld-13"]
+    },
+    {
+      "id": "r-purpose",
+      "label": "Syfte och användning",
+      "mandatory": true,
+      "ruleIds": ["ptl-3-12", "eu-amld-13"]
+    },
+    {
+      "id": "r-income",
+      "label": "Inkomstkälla",
+      "mandatory": true,
+      "ruleIds": ["ptl-2-3", "fffs-2017-11"]
+    },
+    {
+      "id": "r-volume",
+      "label": "Förväntad omfattning",
+      "mandatory": true,
+      "ruleIds": ["ptl-3-12"]
+    },
+    {
+      "id": "r-pep",
+      "label": "PEP-kontroll",
+      "mandatory": true,
+      "ruleIds": ["ptl-3-21"]
+    },
+    {
+      "id": "r-beneficial",
+      "label": "Verklig huvudman",
+      "mandatory": true,
+      "ruleIds": ["ptl-3-8", "eu-amld-13"]
+    },
+    {
+      "id": "r-business",
+      "label": "Företagets verksamhet",
+      "mandatory": true,
+      "ruleIds": ["ptl-2-3", "ptl-3-16"],
+      "activeIf": { "questionId": "q-occupation", "equals": "foretag" }
+    },
+    {
+      "id": "r-crossborder",
+      "label": "Betalningar över gränser",
+      "mandatory": true,
+      "ruleIds": ["ptl-3-16", "eu-amld-18"],
+      "activeIf": { "questionId": "q-usage", "in": ["utland-skicka", "utland-ta-emot"] }
+    },
+    {
+      "id": "r-credit",
+      "label": "Kreditprövning",
+      "mandatory": true,
+      "ruleIds": ["kkl-12"],
+      "activeIf": { "questionId": "q-product", "in": ["kreditkort", "bada"] }
+    }
+  ],
+  "notAsked": [
+    {
+      "id": "na-employer",
+      "title": "Arbetsgivarens namn och kontaktuppgifter",
+      "reason": "Bankpolicy, inte lagkrav. Inkomstkällan räcker för riskbedömningen.",
+      "ruleIds": ["bp-07", "gdpr-5-1-c"]
+    },
+    {
+      "id": "na-civil",
+      "title": "Civilstånd och hushållets sammansättning",
+      "reason": "Behövs inte för kundkännedom vid ett vanligt privatkonto.",
+      "ruleIds": ["gdpr-5-1-c"]
+    }
+  ],
+  "customers": [
+    {
+      "id": "1083",
+      "name": "Elin Bergström",
+      "personalNumber": "19870412-XXXX",
+      "city": "Uppsala",
+      "onboardedMinutesAgo": 12,
+      "demo": "flaggor",
+      "answers": {
+        "q-product": "bada",
+        "q-identity": "bankid",
+        "q-occupation": "anstalld",
+        "q-side-income": { "value": "Vi hyr ut vår stuga i Dalarna några veckor varje sommar", "interpretation": "Uthyrningsinkomst" },
+        "q-usage": "utland-ta-emot",
+        "q-abroad-region": "norden",
+        "q-abroad-amount": 12000,
+        "q-monthly": 90000,
+        "q-monthly-out": 60000,
+        "q-credit-income": 32000,
+        "q-pep": "nej",
+        "q-own-behalf": "ja"
+      },
+      "screening": {
+        "pep": { "status": "mojlig", "note": "Listan har en person med samma namn, född 1962 i Norrköping.", "match": { "name": "Elin Bergström", "born": "1962", "city": "Norrköping", "role": "Tidigare riksdagsledamot" } },
+        "sanctions": { "status": "ingen", "note": "Ingen träff på namn eller födelsedatum." }
+      }
+    },
+    {
+      "id": "1091",
+      "name": "Nora Lindgren",
+      "personalNumber": "19940630-XXXX",
+      "city": "Göteborg",
+      "onboardedMinutesAgo": 25,
+      "demo": "lag",
+      "answers": {
+        "q-product": "konto",
+        "q-identity": "bankid",
+        "q-occupation": "anstalld",
+        "q-side-income": { "value": "" },
+        "q-usage": "vardag",
+        "q-monthly": 32500,
+        "q-monthly-out": 30000,
+        "q-pep": "nej",
+        "q-own-behalf": "ja"
+      },
+      "screening": {
+        "pep": { "status": "ingen", "note": "Ingen träff på namn eller födelsedatum." },
+        "sanctions": { "status": "ingen", "note": "Ingen träff på namn eller födelsedatum." }
+      }
+    },
+    {
+      "id": "1043",
+      "name": "Amir Haddad",
+      "personalNumber": "19810203-XXXX",
+      "city": "Malmö",
+      "onboardedMinutesAgo": 48,
+      "answers": {
+        "q-product": "bada",
+        "q-identity": "bankid",
+        "q-occupation": "foretag",
+        "q-business-type": "restaurang",
+        "q-business-cash": "ja",
+        "q-side-income": { "value": "" },
+        "q-usage": "utland-skicka",
+        "q-abroad-region": "utanfor-eu",
+        "q-abroad-amount": 40000,
+        "q-monthly": 60000,
+        "q-monthly-out": 55000,
+        "q-credit-income": 45000,
+        "q-pep": "nej",
+        "q-own-behalf": "ja"
+      },
+      "screening": {
+        "pep": { "status": "ingen", "note": "Ingen träff på namn eller födelsedatum." },
+        "sanctions": { "status": "ingen", "note": "Ingen träff på namn eller födelsedatum." }
+      }
+    },
+    {
+      "id": "1039",
+      "name": "Maria Lopez",
+      "personalNumber": "19760918-XXXX",
+      "city": "Stockholm",
+      "onboardedMinutesAgo": 95,
+      "answers": {
+        "q-product": "konto",
+        "q-identity": "bankid",
+        "q-occupation": "anstalld",
+        "q-side-income": { "value": "" },
+        "q-usage": "spara",
+        "q-monthly": 85000,
+        "q-monthly-out": 20000,
+        "q-pep": "ja",
+        "q-own-behalf": "ja"
+      },
+      "screening": {
+        "pep": { "status": "traff", "note": "Listan har en närstående till kunden med statlig position. Stämmer med kundens eget svar." },
+        "sanctions": { "status": "ingen", "note": "Ingen träff på namn eller födelsedatum." }
+      }
+    },
+    {
+      "id": "1051",
+      "name": "Linnea Berg",
+      "personalNumber": "20010227-XXXX",
+      "city": "Lund",
+      "onboardedMinutesAgo": 34,
+      "answers": {
+        "q-product": "kreditkort",
+        "q-identity": "bankid",
+        "q-occupation": "studerar",
+        "q-side-income": { "value": "Säljer kläder på Vinted ibland", "interpretation": "Liten sidoverksamhet" },
+        "q-usage": "vardag",
+        "q-monthly": 12500,
+        "q-monthly-out": 12500,
+        "q-credit-income": 9000,
+        "q-pep": "nej",
+        "q-own-behalf": "ja"
+      },
+      "screening": {
+        "pep": { "status": "ingen", "note": "Ingen träff på namn eller födelsedatum." },
+        "sanctions": { "status": "ingen", "note": "Ingen träff på namn eller födelsedatum." }
+      }
+    },
+    {
+      "id": "1055",
+      "name": "Olle Nyström",
+      "personalNumber": "20040511-XXXX",
+      "city": "Umeå",
+      "onboardedMinutesAgo": 7,
+      "answers": {
+        "q-product": "konto",
+        "q-identity": "bankid",
+        "q-occupation": "studerar",
+        "q-side-income": { "value": "" },
+        "q-usage": "spara",
+        "q-monthly": 7500,
+        "q-monthly-out": 5000,
+        "q-pep": "nej",
+        "q-own-behalf": "ja"
+      },
+      "screening": {
+        "pep": { "status": "ingen", "note": "Ingen träff på namn eller födelsedatum." },
+        "sanctions": { "status": "ingen", "note": "Ingen träff på namn eller födelsedatum." }
+      }
+    }
+  ]
+}

@@ -1,0 +1,74 @@
+{
+  "_info": "Trösklar för följdfrågan om pengarnas och tillgångarnas ursprung (F7). Demo-värden, banken sätter sina egna.",
+  "thresholds": {
+    "depositsPerMonth": 50000,
+    "cashPerMonth": 10000,
+    "abroadPerYear": 100000
+  },
+  "_highRiskInfo": "Exempel för demon: länder som FATF uppmanar till motåtgärder mot. Banken ska använda EU:s aktuella lista över högrisktredjeländer. Kunden ser aldrig listan.",
+  "highRiskCountries": [
+    "KP",
+    "IR",
+    "MM"
+  ],
+  "demoPerson": {
+    "name": "Alex Lindberg",
+    "personalNumber": "19920314-XXXX",
+    "birthDate": "1992-03-14",
+    "address": "Storgatan 12, 753 20 Uppsala"
+  },
+  "_savedInfo": "Befintlig kund i demon: svar som kunden gav vid förra kundkännedomen. Visas som granskningskort med Stämmer / Ändra.",
+  "existingCustomer": {
+    "customerSince": "2019",
+    "savedAt": "2024-05-12",
+    "answers": {
+      "q-purpose": [
+        "vardag",
+        "lon",
+        "rakningar"
+      ],
+      "q-source": [
+        "lon"
+      ],
+      "q-in-amount": [
+        "15000-30000"
+      ],
+      "q-in-count": [
+        "1-2"
+      ],
+      "q-out-amount": [
+        "15000-30000"
+      ],
+      "q-abroad": [
+        "nej"
+      ],
+      "q-cash": [
+        "nej"
+      ],
+      "q-own-behalf": [
+        "ja"
+      ],
+      "q-pep": [
+        "nej"
+      ],
+      "q-citizenship": [
+        "SE"
+      ],
+      "q-birth-country": [
+        "SE"
+      ],
+      "q-birth-place": {
+        "answer": [
+          "ort"
+        ],
+        "freeText": "Uppsala"
+      },
+      "q-tax-other": [
+        "nej"
+      ],
+      "q-tax-us": [
+        "nej"
+      ]
+    }
+  }
+}

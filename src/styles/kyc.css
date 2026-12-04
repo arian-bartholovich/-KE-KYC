@@ -1,0 +1,109 @@
+/*
+ * Kundflödet (scener), i stil med referensbilderna:
+ * helfärgad bakgrund, stor ren rubrik i normal vikt med undertitel i en tonad nyans,
+ * kontroller som tunna konturer i scenens egen ton och svart när de är valda.
+ * Inga grå halvgenomskinliga rutor. Färgerna sätts per scen som --sc-* (se SceneBg i KycApp).
+ */
+.kyc {
+  /* Standardvärden. Varje skärm sätter sina egna i SceneBg (se look.ts, klarar WCAG AA). */
+  --sc-bg: #6a3dff;
+  --sc-fg: #fff;
+  --sc-sub: #b39dff;
+  --sc-tint: #d2c5ff;
+  --sc-soft: #502ebf;
+  --sc-line: #a58bff;
+  font-family: Inter, system-ui, sans-serif;
+  color: var(--sc-fg);
+  -webkit-font-smoothing: antialiased;
+}
+
+.kyc .kyc-tint { color: var(--sc-tint); }
+
+/* Stor ren rubrik: "Insättningar" / "Per månad" */
+.kyc .kyc-title {
+  font-weight: 400;
+  font-size: 46px;
+  line-height: 1;
+  letter-spacing: -0.045em;
+}
+
+.kyc .kyc-figure {
+  font-weight: 400;
+  font-size: 44px;
+  line-height: 1;
+  letter-spacing: -0.05em;
+  font-variant-numeric: tabular-nums;
+}
+
+/* Piller i pillhögen och i listan */
+.kyc .kyc-pill {
+  height: 50px;
+  border-radius: 999px;
+  padding: 0 20px;
+  font-size: 16.5px;
+  font-weight: 500;
+  letter-spacing: -0.02em;
+  color: #000;
+}
+
+/* Små intervallknappar: tunn kontur, svart när vald */
+.kyc .kyc-chip {
+  border-radius: 999px;
+  padding: 8px 12px;
+  font-size: 14px;
+  font-weight: 500;
+  color: var(--sc-fg);
+  background: transparent;
+  border: 1.5px solid var(--sc-line);
+  transition: background-color 0.15s, color 0.15s, border-color 0.15s;
+}
+
+/* Stora val (ja/nej, listor, håll-kort): samma uttryck, större */
+.kyc .kyc-choice {
+  border-radius: 999px;
+  padding: 14px 20px;
+  font-size: 17px;
+  font-weight: 500;
+  letter-spacing: -0.015em;
+  color: var(--sc-fg);
+  background: transparent;
+  border: 1.5px solid var(--sc-line);
+  transition: background-color 0.15s, color 0.15s, border-color 0.15s;
+}
+.kyc .kyc-choice.kyc-wrap { border-radius: 26px; }
+
+.kyc .kyc-chip[aria-pressed='true'],
+.kyc .kyc-choice[aria-pressed='true'] {
+  background: var(--sc-fg);
+  border-color: var(--sc-fg);
+  color: var(--sc-bg);
+}
+
+/* Textfält: ljus ton av bakgrunden, ingen ram */
+.kyc .kyc-field {
+  background: color-mix(in srgb, var(--sc-fg) 14%, var(--sc-bg));
+  border-radius: 22px;
+  color: var(--sc-fg);
+  outline: none;
+}
+.kyc .kyc-field::placeholder { color: var(--sc-tint); }
+
+/* Mörka skärmar före scenerna (BankID, start) */
+.kyc-dark .kyc-choice {
+  color: #fff;
+  border-color: rgba(255, 255, 255, 0.25);
+}
+.kyc-dark .kyc-choice[aria-pressed='true'] {
+  background: #fff;
+  border-color: #fff;
+  color: #000;
+}
+
+/* Större text på datorn (containerfrågor: appen vet bara sin egen bredd) */
+@container (min-width: 48rem) {
+  .kyc .kyc-title { font-size: min(108px, 8.6cqw); }
+  .kyc .kyc-figure { font-size: 72px; }
+  .kyc .kyc-pill { height: 60px; font-size: 19px; padding: 0 22px; }
+  .kyc .kyc-chip { font-size: 15px; padding: 10px 14px; }
+  .kyc .kyc-choice { font-size: 19px; padding: 18px 24px; }
+}

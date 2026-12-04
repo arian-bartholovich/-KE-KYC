@@ -1,0 +1,362 @@
+[
+  {
+    "id": "q-product",
+    "title": "Vad vill du skaffa?",
+    "why": "Olika produkter har olika krav. För kreditkort måste banken också göra en kreditprövning.",
+    "ruleId": "ptl-3-12",
+    "requirementId": null,
+    "showIf": null,
+    "gameType": "cards",
+    "options": [
+      {
+        "value": "konto",
+        "label": "Bankkonto"
+      },
+      {
+        "value": "kreditkort",
+        "label": "Kreditkort"
+      },
+      {
+        "value": "bada",
+        "label": "Båda"
+      }
+    ]
+  },
+  {
+    "id": "q-identity",
+    "title": "Legitimera dig",
+    "why": "Banken måste veta att du är du, och kontrollera det mot en säker källa.",
+    "ruleId": "ptl-3-7",
+    "requirementId": "r-identity",
+    "showIf": null,
+    "gameType": "cards",
+    "options": [
+      {
+        "value": "bankid",
+        "label": "Legitimera med BankID"
+      }
+    ]
+  },
+  {
+    "id": "q-occupation",
+    "title": "Vad gör du till vardags?",
+    "why": "Din huvudsakliga inkomstkälla hjälper banken att förstå vilka transaktioner som är normala för dig.",
+    "ruleId": "ptl-2-3",
+    "requirementId": "r-income",
+    "showIf": null,
+    "gameType": "cards",
+    "options": [
+      {
+        "value": "anstalld",
+        "label": "Anställd"
+      },
+      {
+        "value": "foretag",
+        "label": "Driver företag"
+      },
+      {
+        "value": "studerar",
+        "label": "Studerar"
+      },
+      {
+        "value": "pension",
+        "label": "Pensionär"
+      },
+      {
+        "value": "annat",
+        "label": "Annat"
+      }
+    ]
+  },
+  {
+    "id": "q-business-type",
+    "title": "Vilken bransch är ditt företag i?",
+    "why": "Vissa branscher har högre risk för penningtvätt, och då behöver banken veta lite mer.",
+    "ruleId": "ptl-3-16",
+    "requirementId": "r-business",
+    "showIf": {
+      "questionId": "q-occupation",
+      "equals": "foretag"
+    },
+    "notice": "Vi behöver veta lite mer, eftersom lagen kräver det vid egen verksamhet.",
+    "gameType": "cards",
+    "options": [
+      {
+        "value": "it",
+        "label": "Konsult eller IT"
+      },
+      {
+        "value": "handel",
+        "label": "Handel"
+      },
+      {
+        "value": "restaurang",
+        "label": "Restaurang eller café"
+      },
+      {
+        "value": "bygg",
+        "label": "Bygg och hantverk"
+      },
+      {
+        "value": "annat",
+        "label": "Annat"
+      }
+    ]
+  },
+  {
+    "id": "q-business-cash",
+    "title": "Hanterar företaget kontanter?",
+    "why": "Det här är bankens egen policy, inte ett lagkrav. Den används för att planera uppföljningen.",
+    "ruleId": "bp-12",
+    "requirementId": null,
+    "showIf": {
+      "questionId": "q-occupation",
+      "equals": "foretag"
+    },
+    "gameType": "yesno",
+    "options": [
+      {
+        "value": "ja",
+        "label": "Ja"
+      },
+      {
+        "value": "nej",
+        "label": "Nej"
+      }
+    ]
+  },
+  {
+    "id": "q-side-income",
+    "title": "Har du några sidoinkomster?",
+    "why": "Andra inkomster förklarar insättningar som annars kan se ovanliga ut.",
+    "ruleId": "fffs-2017-11",
+    "requirementId": "r-income",
+    "showIf": null,
+    "gameType": "freetext",
+    "settings": {
+      "placeholder": "T.ex. säljer begagnat på nätet ibland…",
+      "allowEmpty": true,
+      "emptyLabel": "Inga sidoinkomster",
+      "interpretations": [
+        {
+          "keywords": [
+            "säljer",
+            "tradera",
+            "blocket",
+            "vinted",
+            "loppis"
+          ],
+          "label": "Liten sidoverksamhet"
+        },
+        {
+          "keywords": [
+            "hyr",
+            "uthyrning",
+            "airbnb",
+            "andrahand"
+          ],
+          "label": "Uthyrningsinkomst"
+        },
+        {
+          "keywords": [
+            "konsult",
+            "frilans",
+            "uppdrag",
+            "faktur"
+          ],
+          "label": "Frilansinkomst"
+        },
+        {
+          "keywords": [
+            "aktie",
+            "utdelning",
+            "fond",
+            "ränta"
+          ],
+          "label": "Kapitalinkomst"
+        }
+      ],
+      "fallbackLabel": "Liten sidoverksamhet"
+    }
+  },
+  {
+    "id": "q-usage",
+    "title": "Vad ska du främst använda kontot till?",
+    "why": "Banken behöver förstå syftet, så att ovanliga transaktioner kan upptäckas senare.",
+    "ruleId": "ptl-3-12",
+    "requirementId": "r-purpose",
+    "showIf": null,
+    "gameType": "cards",
+    "options": [
+      {
+        "value": "vardag",
+        "label": "Lön och vardagsräkningar"
+      },
+      {
+        "value": "spara",
+        "label": "Sparande"
+      },
+      {
+        "value": "utland-skicka",
+        "label": "Skicka pengar utomlands"
+      },
+      {
+        "value": "utland-ta-emot",
+        "label": "Ta emot pengar från utlandet"
+      }
+    ]
+  },
+  {
+    "id": "q-abroad-region",
+    "title": "Vilken region gäller det främst?",
+    "why": "Betalningar till vissa länder kräver extra kontroller enligt EU:s regler.",
+    "ruleId": "eu-amld-18",
+    "requirementId": "r-crossborder",
+    "showIf": {
+      "questionId": "q-usage",
+      "in": [
+        "utland-skicka",
+        "utland-ta-emot"
+      ]
+    },
+    "notice": "Vi behöver veta lite mer, eftersom lagen kräver det vid betalningar över gränser.",
+    "gameType": "cards",
+    "options": [
+      {
+        "value": "norden",
+        "label": "Norden"
+      },
+      {
+        "value": "eu",
+        "label": "EU och EES"
+      },
+      {
+        "value": "utanfor-eu",
+        "label": "Utanför EU"
+      },
+      {
+        "value": "blandat",
+        "label": "Flera regioner"
+      }
+    ]
+  },
+  {
+    "id": "q-abroad-amount",
+    "title": "Ungefär hur mycket per månad?",
+    "why": "En uppskattning räcker. Den gör att banken inte behöver höra av sig vid varje betalning.",
+    "ruleId": "ptl-3-16",
+    "requirementId": "r-crossborder",
+    "showIf": {
+      "questionId": "q-usage",
+      "in": [
+        "utland-skicka",
+        "utland-ta-emot"
+      ]
+    },
+    "gameType": "slider",
+    "settings": {
+      "min": 0,
+      "max": 50000,
+      "step": 1000,
+      "unit": "kr",
+      "caption": "kronor per månad",
+      "initial": 5000
+    }
+  },
+  {
+    "id": "q-monthly",
+    "title": "Hur mycket sätts in på kontot per månad?",
+    "why": "Den förväntade omfattningen gör det möjligt att se om något avviker senare.",
+    "ruleId": "ptl-3-12",
+    "requirementId": "r-volume",
+    "showIf": null,
+    "gameType": "slider",
+    "settings": {
+      "min": 0,
+      "max": 100000,
+      "step": 2500,
+      "unit": "kr",
+      "caption": "kronor per månad",
+      "initial": 25000
+    }
+  },
+  {
+    "id": "q-monthly-out",
+    "title": "Hur mycket går ut från kontot per månad?",
+    "why": "Även pengar ut hör till kontots förväntade omfattning.",
+    "ruleId": "ptl-3-12",
+    "requirementId": "r-volume",
+    "showIf": null,
+    "gameType": "slider",
+    "settings": {
+      "min": 0,
+      "max": 100000,
+      "step": 2500,
+      "unit": "kr",
+      "caption": "kronor per månad",
+      "initial": 20000
+    }
+  },
+  {
+    "id": "q-credit-income",
+    "title": "Vad tjänar du per månad före skatt?",
+    "why": "Före ett kreditkort måste banken pröva att du har råd med krediten.",
+    "ruleId": "kkl-12",
+    "requirementId": "r-credit",
+    "showIf": {
+      "questionId": "q-product",
+      "in": [
+        "kreditkort",
+        "bada"
+      ]
+    },
+    "notice": "Vi behöver veta lite mer, eftersom lagen kräver det vid kreditkort.",
+    "gameType": "slider",
+    "settings": {
+      "min": 0,
+      "max": 100000,
+      "step": 1000,
+      "unit": "kr",
+      "caption": "kronor per månad",
+      "initial": 30000
+    }
+  },
+  {
+    "id": "q-pep",
+    "title": "Har du, eller någon nära dig, en hög politisk eller statlig position?",
+    "why": "Alla banker måste fråga detta. Svaret avgör bara vilka följdfrågor som kommer.",
+    "ruleId": "ptl-3-21",
+    "requirementId": "r-pep",
+    "showIf": null,
+    "gameType": "yesno",
+    "options": [
+      {
+        "value": "ja",
+        "label": "Ja"
+      },
+      {
+        "value": "nej",
+        "label": "Nej"
+      }
+    ]
+  },
+  {
+    "id": "q-own-behalf",
+    "title": "Öppnar du kontot för din egen räkning?",
+    "why": "Banken måste veta vem som i slutändan använder kontot.",
+    "ruleId": "ptl-3-8",
+    "requirementId": "r-beneficial",
+    "showIf": null,
+    "gameType": "yesno",
+    "options": [
+      {
+        "value": "ja",
+        "label": "Ja, för mig själv"
+      },
+      {
+        "value": "nej",
+        "label": "Nej, för någon annan"
+      }
+    ]
+  }
+]

@@ -1,0 +1,97 @@
+/*
+ * ÅKE – designtokens
+ * Alla färger, rundningar, skuggor och glaseffekter definieras här.
+ * Nya spel och skärmar använder dessa variabler och får automatiskt samma utseende.
+ * Färgerna är hämtade från design-references/ (bild 1: mörkt indigo-glas, bild 2: gradienter).
+ */
+
+:root {
+  /* Typografi */
+  --font-sans: -apple-system, BlinkMacSystemFont, "SF Pro Display", "Inter", system-ui, sans-serif;
+  --tracking-tight: -0.02em;
+
+  /* Rundningar */
+  --radius-card: 24px;
+  --radius-card-lg: 28px;
+  --radius-inner: 18px;
+  --radius-pill: 999px;
+
+  /* Rörelse (Framer Motion läser motsvarande värden från src/styles/motion.ts) */
+  --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+
+  /* Status- och riskfärger */
+  --green: #5be0a8;
+  --orange: #ffb65c;
+  --red: #ff6b8a;
+
+  /* Accent: lila mot blått */
+  --accent: #c98bff;
+  --accent-2: #7c7cff;
+  --accent-gradient: linear-gradient(135deg, #c98bff 0%, #7c7cff 100%);
+
+  /* Färgklickar i bakgrunden (bild 1 + bild 2) */
+  --blob-violet: #7b4dff;
+  --blob-blue: #2f4bff;
+  --blob-magenta: #d946c9;
+  --blob-orange: #ff6a3d;
+  --blob-cyan: #3fc3ff;
+}
+
+/* ---------- Mörkt tema (standard) ---------- */
+:root,
+:root[data-theme="dark"] {
+  color-scheme: dark;
+  --bg: #0d0a20;
+  --bg-deep: #08061a;
+  --card: #1a1438;
+  --text: #f4f2ff;
+  --text-muted: rgba(236, 232, 255, 0.66);
+  --text-faint: rgba(236, 232, 255, 0.42);
+
+  --glass-bg: rgba(255, 255, 255, 0.08);
+  --glass-bg-strong: rgba(255, 255, 255, 0.13);
+  --glass-tint: rgba(18, 14, 44, 0.42); /* ton under text för kontrast */
+  --glass-border: rgba(255, 255, 255, 0.2);
+  --glass-sheen: linear-gradient(180deg, rgba(255, 255, 255, 0.15) 0%, rgba(255, 255, 255, 0) 42%);
+  --glass-shadow: 0 24px 64px -16px rgba(4, 2, 20, 0.6), 0 2px 8px rgba(4, 2, 20, 0.25);
+  --glass-fallback: rgba(30, 24, 66, 0.94);
+  --glass-edge-top: rgba(255, 255, 255, 0.22);
+  --glass-edge-bottom: rgba(0, 0, 0, 0.18);
+  --glass-rim: rgba(255, 255, 255, 0.45);
+  --glass-rim-soft: rgba(201, 139, 255, 0.25);
+
+  --blob-opacity: 0.55;
+  --track: rgba(255, 255, 255, 0.16); /* tomma prickar och progressbar */
+}
+
+/* ---------- Ljust tema ---------- */
+:root[data-theme="light"] {
+  color-scheme: light;
+  --bg: #f3f1fb;
+  --bg-deep: #e9e5f8;
+  --card: #ffffff;
+  --text: #15112e;
+  --text-muted: rgba(21, 17, 46, 0.66);
+  --text-faint: rgba(21, 17, 46, 0.44);
+
+  --glass-bg: rgba(255, 255, 255, 0.5);
+  --glass-bg-strong: rgba(255, 255, 255, 0.66);
+  --glass-tint: rgba(255, 255, 255, 0.4);
+  --glass-border: rgba(255, 255, 255, 0.75);
+  --glass-sheen: linear-gradient(180deg, rgba(255, 255, 255, 0.6) 0%, rgba(255, 255, 255, 0) 45%);
+  --glass-shadow: 0 24px 64px -20px rgba(40, 30, 110, 0.25), 0 2px 8px rgba(40, 30, 110, 0.08);
+  --glass-fallback: rgba(255, 255, 255, 0.96);
+  --glass-edge-top: rgba(255, 255, 255, 0.9);
+  --glass-edge-bottom: rgba(40, 30, 110, 0.06);
+  --glass-rim: rgba(255, 255, 255, 0.95);
+  --glass-rim-soft: rgba(124, 124, 255, 0.25);
+
+  --blob-opacity: 0.42;
+  --track: rgba(21, 17, 46, 0.14);
+
+  /* Mörkare statusfärger för läsbar text mot ljust glas */
+  --green: #16a06c;
+  --orange: #d97b1c;
+  --red: #e0456a;
+  --accent: #9a5cf0;
+}

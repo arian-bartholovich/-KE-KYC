@@ -1,0 +1,1601 @@
+{
+  "_info": "Kundflödet: scener och frågor. Frågorna visas i den här ordningen. Följdfrågor (showIf) visas direkt efter frågan som utlöser dem.",
+  "scenes": [
+    {
+      "id": "kontot",
+      "title": "Kontot",
+      "subtitle": "Till vad?",
+      "shades": [
+        "#8B5CFF",
+        "#6A3DFF",
+        "#4B2BFF"
+      ],
+      "bouncy": true
+    },
+    {
+      "id": "flodet",
+      "title": "Flödet",
+      "subtitle": "In och ut",
+      "shades": [
+        "#00C853",
+        "#00B8A0",
+        "#0095FF",
+        "#0060FF"
+      ],
+      "bouncy": true
+    },
+    {
+      "id": "omdig",
+      "title": "Om dig",
+      "subtitle": "",
+      "shades": [
+        "#E8263D",
+        "#C2122B"
+      ],
+      "bouncy": false
+    },
+    {
+      "id": "varld",
+      "title": "Din värld",
+      "subtitle": "",
+      "shades": [
+        "#1F4BFF",
+        "#0033CC"
+      ],
+      "bouncy": false
+    },
+    {
+      "id": "budget",
+      "title": "Din budget",
+      "subtitle": "",
+      "shades": [
+        "#FF6A00",
+        "#FF8A00"
+      ],
+      "bouncy": false,
+      "creditOnly": true
+    }
+  ],
+  "questions": [
+    {
+      "id": "q-purpose",
+      "scene": "kontot",
+      "title": "Kontot",
+      "subtitle": "Används till",
+      "question": "Vad ska du använda kontot till?",
+      "why": "Banken måste förstå vad kontot ska användas till, så att ovanliga händelser kan upptäckas.",
+      "law": [
+        "amlr-20-1-c",
+        "amlr-25-1-a"
+      ],
+      "game": "pills",
+      "multi": true,
+      "options": [
+        {
+          "id": "vardag",
+          "label": "Vardagsekonomi"
+        },
+        {
+          "id": "lon",
+          "label": "Lön"
+        },
+        {
+          "id": "rakningar",
+          "label": "Räkningar och betalningar"
+        },
+        {
+          "id": "spara",
+          "label": "Sparande"
+        },
+        {
+          "id": "ta-emot",
+          "label": "Ta emot pengar från andra"
+        },
+        {
+          "id": "annat",
+          "label": "Annat"
+        }
+      ]
+    },
+    {
+      "id": "q-source",
+      "scene": "kontot",
+      "title": "Pengarna",
+      "subtitle": "Kommer från",
+      "question": "Varifrån kommer pengarna?",
+      "why": "Banken ska veta varifrån pengarna på kontot kommer.",
+      "law": [
+        "amlr-25-1-c"
+      ],
+      "game": "pills",
+      "multi": true,
+      "options": [
+        {
+          "id": "lon",
+          "label": "Lön"
+        },
+        {
+          "id": "pension",
+          "label": "Pension"
+        },
+        {
+          "id": "studiemedel",
+          "label": "Studiemedel eller bidrag"
+        },
+        {
+          "id": "foretag",
+          "label": "Eget företag"
+        },
+        {
+          "id": "annan-bank",
+          "label": "Annan svensk bank"
+        },
+        {
+          "id": "familj",
+          "label": "Familj eller annan person"
+        },
+        {
+          "id": "konto-utland",
+          "label": "Konto utomlands"
+        },
+        {
+          "id": "annat",
+          "label": "Annat"
+        }
+      ]
+    },
+    {
+      "id": "f3-depositor",
+      "scene": "kontot",
+      "title": "Insättare",
+      "subtitle": "Vem sätter in",
+      "question": "Vem sätter in pengar på kontot?",
+      "why": "Du valde familj eller annan person. Då behöver banken veta vem det är.",
+      "law": [
+        "amlr-25-1-c"
+      ],
+      "game": "bubbles",
+      "multi": true,
+      "showIf": [
+        {
+          "questionId": "q-source",
+          "anyOf": [
+            "familj"
+          ]
+        }
+      ],
+      "options": [
+        {
+          "id": "partner",
+          "label": "Partner"
+        },
+        {
+          "id": "foralder",
+          "label": "Förälder"
+        },
+        {
+          "id": "slakting",
+          "label": "Annan släkting"
+        },
+        {
+          "id": "van",
+          "label": "Vän"
+        },
+        {
+          "id": "arbetsgivare",
+          "label": "Arbetsgivare"
+        },
+        {
+          "id": "annan",
+          "label": "Annan"
+        }
+      ],
+      "settings": {}
+    },
+    {
+      "id": "q-in-amount",
+      "scene": "flodet",
+      "title": "Insättningar",
+      "subtitle": "Per månad",
+      "question": "Hur mycket sätts in per månad?",
+      "why": "Förväntad omfattning gör det möjligt att se om något avviker senare.",
+      "law": [
+        "amlr-25-1-b"
+      ],
+      "game": "dial",
+      "options": [
+        {
+          "id": "0-5000",
+          "label": "0–5 000 kr",
+          "short": "0–5k",
+          "min": 0
+        },
+        {
+          "id": "5000-15000",
+          "label": "5 000–15 000 kr",
+          "short": "5k–15k",
+          "min": 5000
+        },
+        {
+          "id": "15000-30000",
+          "label": "15 000–30 000 kr",
+          "short": "15k–30k",
+          "min": 15000
+        },
+        {
+          "id": "30000-50000",
+          "label": "30 000–50 000 kr",
+          "short": "30k–50k",
+          "min": 30000
+        },
+        {
+          "id": "50000-100000",
+          "label": "50 000–100 000 kr",
+          "short": "50k–100k",
+          "min": 50000
+        },
+        {
+          "id": "over-100000",
+          "label": "Över 100 000 kr",
+          "short": ">100k",
+          "min": 100000
+        }
+      ],
+      "settings": {
+        "caption": "per månad",
+        "variant": "arc"
+      }
+    },
+    {
+      "id": "q-in-count",
+      "scene": "flodet",
+      "title": "Insättningar",
+      "subtitle": "Hur ofta",
+      "question": "Hur många gånger per månad sätts det in pengar?",
+      "why": "Antalet insättningar hör till kontots förväntade omfattning.",
+      "law": [
+        "amlr-25-1-b"
+      ],
+      "game": "dial",
+      "options": [
+        {
+          "id": "1-2",
+          "label": "1–2",
+          "short": "1–2"
+        },
+        {
+          "id": "3-5",
+          "label": "3–5",
+          "short": "3–5"
+        },
+        {
+          "id": "6-10",
+          "label": "6–10",
+          "short": "6–10"
+        },
+        {
+          "id": "11-20",
+          "label": "11–20",
+          "short": "11–20"
+        },
+        {
+          "id": "over-20",
+          "label": "Fler än 20",
+          "short": ">20"
+        }
+      ],
+      "settings": {
+        "caption": "gånger/mån",
+        "variant": "spin"
+      }
+    },
+    {
+      "id": "q-out-amount",
+      "scene": "flodet",
+      "title": "Uttag",
+      "subtitle": "Per månad",
+      "question": "Hur mycket går ut från kontot per månad?",
+      "why": "Även pengar ut hör till kontots förväntade omfattning.",
+      "law": [
+        "amlr-25-1-b"
+      ],
+      "game": "dial",
+      "options": [
+        {
+          "id": "0-5000",
+          "label": "0–5 000 kr",
+          "short": "0–5k",
+          "min": 0
+        },
+        {
+          "id": "5000-15000",
+          "label": "5 000–15 000 kr",
+          "short": "5k–15k",
+          "min": 5000
+        },
+        {
+          "id": "15000-30000",
+          "label": "15 000–30 000 kr",
+          "short": "15k–30k",
+          "min": 15000
+        },
+        {
+          "id": "30000-50000",
+          "label": "30 000–50 000 kr",
+          "short": "30k–50k",
+          "min": 30000
+        },
+        {
+          "id": "50000-100000",
+          "label": "50 000–100 000 kr",
+          "short": "50k–100k",
+          "min": 50000
+        },
+        {
+          "id": "over-100000",
+          "label": "Över 100 000 kr",
+          "short": ">100k",
+          "min": 100000
+        }
+      ],
+      "settings": {
+        "caption": "per månad",
+        "variant": "gauge"
+      }
+    },
+    {
+      "id": "q-abroad",
+      "scene": "flodet",
+      "screen": "utland-kontanter",
+      "title": "Utland",
+      "subtitle": "och kontanter",
+      "question": "Kommer du att skicka eller ta emot pengar från utlandet?",
+      "why": "Utlandsbetalningar och kontanter påverkar hur noga banken behöver vara.",
+      "law": [
+        "amlr-20-2"
+      ],
+      "game": "swipe",
+      "options": [
+        {
+          "id": "ja",
+          "label": "Ja"
+        },
+        {
+          "id": "nej",
+          "label": "Nej"
+        }
+      ]
+    },
+    {
+      "id": "q-cash",
+      "scene": "flodet",
+      "screen": "utland-kontanter",
+      "title": "Utland",
+      "subtitle": "och kontanter",
+      "question": "Kommer du att sätta in eller ta ut kontanter?",
+      "why": "Utlandsbetalningar och kontanter påverkar hur noga banken behöver vara.",
+      "law": [
+        "amlr-20-2"
+      ],
+      "game": "swipe",
+      "options": [
+        {
+          "id": "ja",
+          "label": "Ja"
+        },
+        {
+          "id": "nej",
+          "label": "Nej"
+        }
+      ]
+    },
+    {
+      "id": "f1-cash-amount",
+      "scene": "flodet",
+      "title": "Kontanter",
+      "subtitle": "Per månad",
+      "question": "Ungefär hur mycket kontanter per månad?",
+      "why": "Du svarade ja på kontanter. Då behöver banken veta ungefär hur mycket.",
+      "law": [
+        "amlr-20-2"
+      ],
+      "game": "dial",
+      "showIf": [
+        {
+          "questionId": "q-cash",
+          "anyOf": [
+            "ja"
+          ]
+        }
+      ],
+      "options": [
+        {
+          "id": "0-2000",
+          "label": "0–2 000 kr",
+          "short": "0–2k",
+          "min": 0
+        },
+        {
+          "id": "2000-5000",
+          "label": "2 000–5 000 kr",
+          "short": "2k–5k",
+          "min": 2000
+        },
+        {
+          "id": "5000-10000",
+          "label": "5 000–10 000 kr",
+          "short": "5k–10k",
+          "min": 5000
+        },
+        {
+          "id": "10000-25000",
+          "label": "10 000–25 000 kr",
+          "short": "10k–25k",
+          "min": 10000
+        },
+        {
+          "id": "over-25000",
+          "label": "Över 25 000 kr",
+          "short": ">25k",
+          "min": 25000
+        }
+      ],
+      "settings": {
+        "caption": "kontanter per månad",
+        "variant": "ruler"
+      }
+    },
+    {
+      "id": "f2-countries",
+      "scene": "flodet",
+      "title": "Länder",
+      "subtitle": "Utomlands",
+      "question": "Vilka länder gäller det?",
+      "why": "Banken behöver veta vilka länder pengarna går till eller kommer från.",
+      "law": [
+        "amlr-20-2"
+      ],
+      "game": "countries",
+      "multi": true,
+      "showIf": [
+        {
+          "questionId": "q-abroad",
+          "anyOf": [
+            "ja"
+          ]
+        },
+        {
+          "questionId": "q-source",
+          "anyOf": [
+            "konto-utland"
+          ]
+        }
+      ],
+      "options": []
+    },
+    {
+      "id": "f2-direction",
+      "scene": "flodet",
+      "title": "Riktning",
+      "subtitle": "In eller ut",
+      "question": "Skickar du pengar, tar emot eller både och?",
+      "why": "Riktningen hör till hur kontot ska användas.",
+      "law": [
+        "amlr-20-2"
+      ],
+      "game": "lanes",
+      "showIf": [
+        {
+          "questionId": "q-abroad",
+          "anyOf": [
+            "ja"
+          ]
+        },
+        {
+          "questionId": "q-source",
+          "anyOf": [
+            "konto-utland"
+          ]
+        }
+      ],
+      "options": [
+        {
+          "id": "skicka",
+          "label": "Skickar"
+        },
+        {
+          "id": "ta-emot",
+          "label": "Tar emot"
+        },
+        {
+          "id": "bada",
+          "label": "Både och"
+        }
+      ],
+      "settings": {
+        "countriesFrom": "f2-countries"
+      }
+    },
+    {
+      "id": "f2-reason",
+      "scene": "flodet",
+      "title": "Anledning",
+      "subtitle": "Varför utland",
+      "question": "Varför skickar eller tar du emot pengar från utlandet?",
+      "why": "Anledningen hjälper banken att förstå vad som är normalt för dig.",
+      "law": [
+        "amlr-20-2"
+      ],
+      "game": "tiles",
+      "multi": true,
+      "showIf": [
+        {
+          "questionId": "q-abroad",
+          "anyOf": [
+            "ja"
+          ]
+        },
+        {
+          "questionId": "q-source",
+          "anyOf": [
+            "konto-utland"
+          ]
+        }
+      ],
+      "options": [
+        {
+          "id": "familj",
+          "label": "Familj och vänner"
+        },
+        {
+          "id": "arbete",
+          "label": "Arbete eller lön"
+        },
+        {
+          "id": "foretag",
+          "label": "Företag eller handel"
+        },
+        {
+          "id": "spara",
+          "label": "Sparande eller investering"
+        },
+        {
+          "id": "resor",
+          "label": "Resor"
+        },
+        {
+          "id": "annat",
+          "label": "Annat"
+        }
+      ],
+      "settings": {
+        "icons": {
+          "familj": "Heart",
+          "arbete": "Briefcase",
+          "foretag": "Store",
+          "spara": "PiggyBank",
+          "resor": "Plane",
+          "annat": "CircleHelp"
+        }
+      }
+    },
+    {
+      "id": "f2-yearly-amount",
+      "scene": "flodet",
+      "title": "Belopp",
+      "subtitle": "Per år",
+      "question": "Ungefär hur mycket per år, till och från utlandet?",
+      "why": "Beloppet hör till kontots förväntade omfattning.",
+      "law": [
+        "amlr-20-2"
+      ],
+      "game": "dial",
+      "showIf": [
+        {
+          "questionId": "q-abroad",
+          "anyOf": [
+            "ja"
+          ]
+        },
+        {
+          "questionId": "q-source",
+          "anyOf": [
+            "konto-utland"
+          ]
+        }
+      ],
+      "options": [
+        {
+          "id": "0-25000",
+          "label": "0–25 000 kr",
+          "short": "0–25k",
+          "min": 0
+        },
+        {
+          "id": "25000-100000",
+          "label": "25 000–100 000 kr",
+          "short": "25k–100k",
+          "min": 25000
+        },
+        {
+          "id": "100000-250000",
+          "label": "100 000–250 000 kr",
+          "short": "100k–250k",
+          "min": 100000
+        },
+        {
+          "id": "over-250000",
+          "label": "Över 250 000 kr",
+          "short": ">250k",
+          "min": 250000
+        }
+      ],
+      "settings": {
+        "caption": "per år",
+        "variant": "arc"
+      }
+    },
+    {
+      "id": "f2-yearly-count",
+      "scene": "flodet",
+      "title": "Betalningar",
+      "subtitle": "Per år",
+      "question": "Hur många utlandsbetalningar per år?",
+      "why": "Antalet hör till kontots förväntade omfattning.",
+      "law": [
+        "amlr-20-2"
+      ],
+      "game": "dial",
+      "showIf": [
+        {
+          "questionId": "q-abroad",
+          "anyOf": [
+            "ja"
+          ]
+        },
+        {
+          "questionId": "q-source",
+          "anyOf": [
+            "konto-utland"
+          ]
+        }
+      ],
+      "options": [
+        {
+          "id": "1-5",
+          "label": "1–5",
+          "short": "1–5"
+        },
+        {
+          "id": "6-12",
+          "label": "6–12",
+          "short": "6–12"
+        },
+        {
+          "id": "13-50",
+          "label": "13–50",
+          "short": "13–50"
+        },
+        {
+          "id": "over-50",
+          "label": "Fler än 50",
+          "short": ">50"
+        }
+      ],
+      "settings": {
+        "caption": "betalningar per år",
+        "variant": "ruler"
+      }
+    },
+    {
+      "id": "f7-origin",
+      "scene": "flodet",
+      "title": "Ursprung",
+      "subtitle": "Dina tillgångar",
+      "question": "Varifrån kommer dina pengar och tillgångar?",
+      "why": "Vid större belopp behöver banken veta hur du har fått dina pengar och tillgångar.",
+      "law": [
+        "amlr-25-1-c"
+      ],
+      "game": "stack",
+      "multi": true,
+      "showIf": [
+        {
+          "questionId": "q-in-amount",
+          "atLeast": "depositsPerMonth"
+        },
+        {
+          "questionId": "f1-cash-amount",
+          "atLeast": "cashPerMonth"
+        },
+        {
+          "questionId": "f2-yearly-amount",
+          "atLeast": "abroadPerYear"
+        },
+        {
+          "questionId": "f2-countries",
+          "inList": "highRiskCountries"
+        }
+      ],
+      "options": [
+        {
+          "id": "lon",
+          "label": "Lön"
+        },
+        {
+          "id": "pension",
+          "label": "Pension"
+        },
+        {
+          "id": "arv",
+          "label": "Arv eller gåva"
+        },
+        {
+          "id": "forsaljning",
+          "label": "Försäljning av bostad eller företag"
+        },
+        {
+          "id": "investeringar",
+          "label": "Investeringar"
+        }
+      ]
+    },
+    {
+      "id": "q-own-behalf",
+      "scene": "omdig",
+      "title": "Kontot",
+      "subtitle": "För vem",
+      "question": "Använder du kontot för egen räkning?",
+      "why": "Banken måste veta om någon annan står bakom kontot.",
+      "law": [
+        "amlr-20-1-b"
+      ],
+      "game": "tiles",
+      "options": [
+        {
+          "id": "ja",
+          "label": "Ja"
+        },
+        {
+          "id": "nej",
+          "label": "Nej, för någon annan"
+        },
+        {
+          "id": "osaker",
+          "label": "Jag är inte säker"
+        }
+      ],
+      "settings": {
+        "icons": {
+          "ja": "User",
+          "nej": "Users",
+          "osaker": "CircleHelp"
+        }
+      }
+    },
+    {
+      "id": "f4-behalf",
+      "scene": "omdig",
+      "title": "Någon annan",
+      "subtitle": "Berätta mer",
+      "question": "För vems räkning använder du kontot, och varför?",
+      "why": "Du svarade att kontot kanske är för någon annan. Då behöver banken veta vem.",
+      "law": [
+        "amlr-20-1-b"
+      ],
+      "game": "freetext",
+      "showIf": [
+        {
+          "questionId": "q-own-behalf",
+          "anyOf": [
+            "nej",
+            "osaker"
+          ]
+        }
+      ],
+      "options": [
+        {
+          "id": "barn",
+          "label": "Förälder för sitt barn"
+        },
+        {
+          "id": "god-man",
+          "label": "God man eller förvaltare"
+        },
+        {
+          "id": "foretag",
+          "label": "För ett företag eller en förening"
+        },
+        {
+          "id": "annan-person",
+          "label": "För en annan person"
+        }
+      ],
+      "settings": {
+        "placeholder": "T.ex. \"Jag sparar åt min dotter\"",
+        "interpretations": [
+          {
+            "option": "barn",
+            "keywords": [
+              "barn",
+              "dotter",
+              "son",
+              "barnbarn"
+            ]
+          },
+          {
+            "option": "god-man",
+            "keywords": [
+              "god man",
+              "förvaltare",
+              "ställföreträd",
+              "fullmakt"
+            ]
+          },
+          {
+            "option": "foretag",
+            "keywords": [
+              "företag",
+              "förening",
+              "bolag",
+              "firma",
+              "ab"
+            ]
+          }
+        ],
+        "fallback": "annan-person"
+      }
+    },
+    {
+      "id": "q-pep",
+      "scene": "omdig",
+      "title": "Offentlig",
+      "subtitle": "funktion",
+      "question": "Är du, eller någon nära dig, i en viktig offentlig funktion nu eller de senaste 18 månaderna?",
+      "why": "Lagen kräver att banken tar reda på om kunden eller någon nära har en sådan roll.",
+      "law": [
+        "amlr-20-1-g",
+        "amlr-42-46"
+      ],
+      "game": "gear",
+      "options": [
+        {
+          "id": "ja",
+          "label": "Ja"
+        },
+        {
+          "id": "nej",
+          "label": "Nej"
+        },
+        {
+          "id": "osaker",
+          "label": "Jag är inte säker"
+        }
+      ],
+      "settings": {
+        "help": {
+          "label": "Vad räknas?",
+          "text": "En viktig offentlig funktion är till exempel statschef, regeringschef eller minister, ledamot i riksdag eller parlament, ledamot i ett partis styrelse, domare i högsta domstol, ledning i riksrevision eller centralbank, ambassadör, hög officer, ledning i ett statligt ägt företag eller i en internationell organisation. Frågan gäller också familjemedlemmar (make, maka, sambo, barn och deras partner, föräldrar) och kända nära medarbetare."
+        }
+      }
+    },
+    {
+      "id": "f5-who",
+      "scene": "omdig",
+      "title": "Vem",
+      "subtitle": "gäller det",
+      "question": "Vem har den offentliga funktionen?",
+      "why": "Reglerna gäller även familjemedlemmar och kända nära medarbetare.",
+      "law": [
+        "amlr-42-46"
+      ],
+      "game": "bubbles",
+      "multi": true,
+      "showIf": [
+        {
+          "questionId": "q-pep",
+          "anyOf": [
+            "ja",
+            "osaker"
+          ]
+        }
+      ],
+      "options": [
+        {
+          "id": "jag",
+          "label": "Jag själv"
+        },
+        {
+          "id": "familj",
+          "label": "En familjemedlem"
+        },
+        {
+          "id": "medarbetare",
+          "label": "En känd nära medarbetare"
+        }
+      ],
+      "settings": {}
+    },
+    {
+      "id": "f5-role",
+      "scene": "omdig",
+      "title": "Funktion",
+      "subtitle": "Vilken roll",
+      "question": "Vilken funktion är det?",
+      "why": "Olika roller räknas som viktiga offentliga funktioner.",
+      "law": [
+        "amlr-42-46"
+      ],
+      "game": "deliberate",
+      "showIf": [
+        {
+          "questionId": "q-pep",
+          "anyOf": [
+            "ja",
+            "osaker"
+          ]
+        }
+      ],
+      "settings": {
+        "compact": true,
+        "help": {
+          "label": "Vad räknas?",
+          "text": "En viktig offentlig funktion är till exempel statschef, regeringschef eller minister, ledamot i riksdag eller parlament, ledamot i ett partis styrelse, domare i högsta domstol, ledning i riksrevision eller centralbank, ambassadör, hög officer, ledning i ett statligt ägt företag eller i en internationell organisation. Frågan gäller också familjemedlemmar (make, maka, sambo, barn och deras partner, föräldrar) och kända nära medarbetare."
+        }
+      },
+      "options": [
+        {
+          "id": "stat",
+          "label": "Statschef, regeringschef eller minister"
+        },
+        {
+          "id": "parlament",
+          "label": "Ledamot i riksdag eller parlament"
+        },
+        {
+          "id": "parti",
+          "label": "Ledamot i ett partis styrelse"
+        },
+        {
+          "id": "domstol",
+          "label": "Domare i högsta domstol"
+        },
+        {
+          "id": "centralbank",
+          "label": "Ledning i riksrevision eller centralbank"
+        },
+        {
+          "id": "diplomat",
+          "label": "Ambassadör eller beskickningschef"
+        },
+        {
+          "id": "officer",
+          "label": "Hög officer"
+        },
+        {
+          "id": "statligt-bolag",
+          "label": "Ledning i statligt ägt företag"
+        },
+        {
+          "id": "int-org",
+          "label": "Ledning i internationell organisation"
+        },
+        {
+          "id": "annat",
+          "label": "Annat eller vet inte"
+        }
+      ]
+    },
+    {
+      "id": "f5-country",
+      "scene": "omdig",
+      "title": "Land",
+      "subtitle": "Var",
+      "question": "I vilket land är funktionen?",
+      "why": "Banken behöver veta i vilket land rollen finns.",
+      "law": [
+        "amlr-42-46"
+      ],
+      "game": "countries",
+      "showIf": [
+        {
+          "questionId": "q-pep",
+          "anyOf": [
+            "ja",
+            "osaker"
+          ]
+        }
+      ],
+      "options": [],
+      "settings": {
+        "single": true
+      }
+    },
+    {
+      "id": "f5-ongoing",
+      "scene": "omdig",
+      "title": "Uppdraget",
+      "subtitle": "Pågår det",
+      "question": "Pågår uppdraget fortfarande?",
+      "why": "Reglerna gäller både pågående uppdrag och uppdrag som nyligen avslutats.",
+      "law": [
+        "amlr-42-46"
+      ],
+      "game": "gear",
+      "showIf": [
+        {
+          "questionId": "q-pep",
+          "anyOf": [
+            "ja",
+            "osaker"
+          ]
+        }
+      ],
+      "options": [
+        {
+          "id": "pagar",
+          "label": "Ja, det pågår"
+        },
+        {
+          "id": "avslutat-18",
+          "label": "Avslutat de senaste 18 månaderna"
+        },
+        {
+          "id": "avslutat-tidigare",
+          "label": "Avslutat för längre sedan"
+        }
+      ],
+      "settings": {}
+    },
+    {
+      "id": "f7-origin-pep",
+      "scene": "omdig",
+      "title": "Ursprung",
+      "subtitle": "Dina tillgångar",
+      "question": "Varifrån kommer dina pengar och tillgångar?",
+      "why": "Vid en viktig offentlig funktion behöver banken veta hur du har fått dina pengar och tillgångar.",
+      "law": [
+        "amlr-25-1-c",
+        "amlr-42-46"
+      ],
+      "game": "stack",
+      "multi": true,
+      "showIf": [
+        {
+          "questionId": "q-pep",
+          "anyOf": [
+            "ja",
+            "osaker"
+          ]
+        }
+      ],
+      "skipIfShown": "f7-origin",
+      "options": [
+        {
+          "id": "lon",
+          "label": "Lön"
+        },
+        {
+          "id": "pension",
+          "label": "Pension"
+        },
+        {
+          "id": "arv",
+          "label": "Arv eller gåva"
+        },
+        {
+          "id": "forsaljning",
+          "label": "Försäljning av bostad eller företag"
+        },
+        {
+          "id": "investeringar",
+          "label": "Investeringar"
+        }
+      ]
+    },
+    {
+      "id": "q-citizenship",
+      "scene": "varld",
+      "title": "Medborgare",
+      "subtitle": "i vilka länder",
+      "question": "I vilka länder är du medborgare?",
+      "why": "Banken ska känna till ditt medborgarskap. Alla länder behandlas exakt lika.",
+      "law": [
+        "amlr-22-1-a"
+      ],
+      "game": "countries",
+      "multi": true,
+      "options": [],
+      "settings": {
+        "stateless": true,
+        "confirmLabel": "Medborgare i"
+      }
+    },
+    {
+      "id": "q-birth-country",
+      "scene": "varld",
+      "title": "Född",
+      "subtitle": "i vilket land",
+      "question": "I vilket land är du född?",
+      "why": "Födelseland och födelseort hör till de uppgifter banken ska ha om dig.",
+      "law": [
+        "amlr-22-1-a"
+      ],
+      "game": "countries",
+      "options": [],
+      "settings": {
+        "single": true,
+        "confirmLabel": "Född i"
+      }
+    },
+    {
+      "id": "q-birth-place",
+      "scene": "varld",
+      "title": "Född",
+      "subtitle": "på vilken ort",
+      "question": "På vilken ort är du född?",
+      "why": "Födelseland och födelseort hör till de uppgifter banken ska ha om dig.",
+      "law": [
+        "amlr-22-1-a"
+      ],
+      "game": "place",
+      "options": [],
+      "settings": {
+        "placeholder": "T.ex. Uppsala"
+      }
+    },
+    {
+      "id": "q-tax-other",
+      "scene": "varld",
+      "screen": "skatt",
+      "title": "Skatt",
+      "subtitle": "utanför Sverige",
+      "question": "Är du skattskyldig i något annat land än Sverige?",
+      "why": "Banken ska rapportera konton till de länder där kontohavaren skattar.",
+      "law": [
+        "lag-2015-911"
+      ],
+      "game": "swipe",
+      "options": [
+        {
+          "id": "ja",
+          "label": "Ja"
+        },
+        {
+          "id": "nej",
+          "label": "Nej"
+        }
+      ]
+    },
+    {
+      "id": "q-tax-us",
+      "scene": "varld",
+      "screen": "skatt",
+      "title": "Skatt",
+      "subtitle": "utanför Sverige",
+      "question": "Är du skattskyldig i USA?",
+      "why": "Banken ska rapportera konton till de länder där kontohavaren skattar.",
+      "law": [
+        "lag-2015-62"
+      ],
+      "game": "swipe",
+      "options": [
+        {
+          "id": "ja",
+          "label": "Ja"
+        },
+        {
+          "id": "nej",
+          "label": "Nej"
+        }
+      ]
+    },
+    {
+      "id": "f6-tax-countries",
+      "scene": "varld",
+      "title": "Skatteländer",
+      "subtitle": "vilka länder",
+      "question": "I vilka länder, förutom Sverige, är du skattskyldig?",
+      "why": "Du svarade att du skattar i ett annat land. Då behöver banken veta vilket.",
+      "law": [
+        "lag-2015-911"
+      ],
+      "game": "countries",
+      "multi": true,
+      "showIf": [
+        {
+          "questionId": "q-tax-other",
+          "anyOf": [
+            "ja"
+          ]
+        }
+      ],
+      "options": [],
+      "settings": {
+        "confirmLabel": "Skattskyldig i",
+        "exclude": [
+          "SE"
+        ]
+      }
+    },
+    {
+      "id": "f6-tin",
+      "scene": "varld",
+      "title": "Skattenummer",
+      "subtitle": "per land",
+      "question": "Vilket skatteregistreringsnummer har du i varje land?",
+      "why": "För varje land där du skattar behöver banken ditt skatteregistreringsnummer.",
+      "law": [
+        "lag-2015-911",
+        "lag-2015-62"
+      ],
+      "game": "tin",
+      "showIf": [
+        {
+          "questionId": "q-tax-other",
+          "anyOf": [
+            "ja"
+          ]
+        },
+        {
+          "questionId": "q-tax-us",
+          "anyOf": [
+            "ja"
+          ]
+        }
+      ],
+      "options": [],
+      "settings": {
+        "countriesFrom": "f6-tax-countries",
+        "addCountry": {
+          "questionId": "q-tax-us",
+          "equals": "ja",
+          "country": "US"
+        }
+      }
+    },
+    {
+      "id": "k1-occupation",
+      "scene": "budget",
+      "title": "Sysselsättning",
+      "subtitle": "Just nu",
+      "question": "Vad gör du huvudsakligen?",
+      "why": "Innan banken ger kredit måste den pröva att du har råd. Det kräver lagen.",
+      "law": [
+        "kkl-12"
+      ],
+      "game": "tiles",
+      "options": [
+        {
+          "id": "tillsvidare",
+          "label": "Anställd tillsvidare"
+        },
+        {
+          "id": "visstid",
+          "label": "Visstidsanställd"
+        },
+        {
+          "id": "foretag",
+          "label": "Eget företag"
+        },
+        {
+          "id": "student",
+          "label": "Student"
+        },
+        {
+          "id": "pension",
+          "label": "Pensionär"
+        },
+        {
+          "id": "arbetssokande",
+          "label": "Arbetssökande"
+        },
+        {
+          "id": "annat",
+          "label": "Annat"
+        }
+      ],
+      "settings": {
+        "icons": {
+          "tillsvidare": "Briefcase",
+          "visstid": "CalendarClock",
+          "foretag": "Store",
+          "student": "GraduationCap",
+          "pension": "Armchair",
+          "arbetssokande": "Search",
+          "annat": "CircleHelp"
+        }
+      }
+    },
+    {
+      "id": "k2-income",
+      "scene": "budget",
+      "title": "Inkomst",
+      "subtitle": "Före skatt",
+      "question": "Vad är din inkomst före skatt per månad?",
+      "why": "Innan banken ger kredit måste den pröva att du har råd. Det kräver lagen.",
+      "law": [
+        "kkl-12"
+      ],
+      "game": "dial",
+      "options": [
+        {
+          "id": "0-15000",
+          "label": "0–15 000 kr",
+          "short": "0–15k",
+          "min": 0
+        },
+        {
+          "id": "15000-25000",
+          "label": "15 000–25 000 kr",
+          "short": "15k–25k",
+          "min": 15000
+        },
+        {
+          "id": "25000-35000",
+          "label": "25 000–35 000 kr",
+          "short": "25k–35k",
+          "min": 25000
+        },
+        {
+          "id": "35000-50000",
+          "label": "35 000–50 000 kr",
+          "short": "35k–50k",
+          "min": 35000
+        },
+        {
+          "id": "50000-75000",
+          "label": "50 000–75 000 kr",
+          "short": "50k–75k",
+          "min": 50000
+        },
+        {
+          "id": "over-75000",
+          "label": "Över 75 000 kr",
+          "short": ">75k",
+          "min": 75000
+        }
+      ],
+      "settings": {
+        "caption": "per månad",
+        "variant": "gauge"
+      }
+    },
+    {
+      "id": "k3-housing",
+      "scene": "budget",
+      "title": "Boende",
+      "subtitle": "Boendeform",
+      "question": "Hur bor du?",
+      "why": "Innan banken ger kredit måste den pröva att du har råd. Det kräver lagen.",
+      "law": [
+        "kkl-12"
+      ],
+      "game": "bubbles",
+      "options": [
+        {
+          "id": "hyresratt",
+          "label": "Hyresrätt"
+        },
+        {
+          "id": "bostadsratt",
+          "label": "Bostadsrätt"
+        },
+        {
+          "id": "villa",
+          "label": "Villa eller radhus"
+        },
+        {
+          "id": "andrahand",
+          "label": "Andrahand"
+        },
+        {
+          "id": "foraldrar",
+          "label": "Hos föräldrar"
+        },
+        {
+          "id": "annat",
+          "label": "Annat"
+        }
+      ],
+      "settings": {}
+    },
+    {
+      "id": "k3-housing-cost",
+      "scene": "budget",
+      "title": "Boende",
+      "subtitle": "Per månad",
+      "question": "Vad kostar ditt boende per månad?",
+      "why": "Innan banken ger kredit måste den pröva att du har råd. Det kräver lagen.",
+      "law": [
+        "kkl-12"
+      ],
+      "game": "dial",
+      "options": [
+        {
+          "id": "0-5000",
+          "label": "0–5 000 kr",
+          "short": "0–5k",
+          "min": 0
+        },
+        {
+          "id": "5000-10000",
+          "label": "5 000–10 000 kr",
+          "short": "5k–10k",
+          "min": 5000
+        },
+        {
+          "id": "10000-15000",
+          "label": "10 000–15 000 kr",
+          "short": "10k–15k",
+          "min": 10000
+        },
+        {
+          "id": "15000-25000",
+          "label": "15 000–25 000 kr",
+          "short": "15k–25k",
+          "min": 15000
+        },
+        {
+          "id": "over-25000",
+          "label": "Över 25 000 kr",
+          "short": ">25k",
+          "min": 25000
+        }
+      ],
+      "settings": {
+        "caption": "per månad",
+        "variant": "ruler"
+      }
+    },
+    {
+      "id": "k4-adults",
+      "scene": "budget",
+      "screen": "hushall",
+      "title": "Hushåll",
+      "subtitle": "Hur många",
+      "question": "Hur många vuxna bor i hushållet?",
+      "why": "Innan banken ger kredit måste den pröva att du har råd. Det kräver lagen.",
+      "law": [
+        "kkl-12"
+      ],
+      "game": "people",
+      "options": [
+        {
+          "id": "1",
+          "label": "1"
+        },
+        {
+          "id": "2",
+          "label": "2"
+        },
+        {
+          "id": "3",
+          "label": "3"
+        },
+        {
+          "id": "4+",
+          "label": "4 eller fler"
+        }
+      ],
+      "settings": {
+        "figure": "adult",
+        "label": "Vuxna"
+      }
+    },
+    {
+      "id": "k4-children",
+      "scene": "budget",
+      "screen": "hushall",
+      "title": "Hushåll",
+      "subtitle": "Hur många",
+      "question": "Hur många barn bor i hushållet?",
+      "why": "Innan banken ger kredit måste den pröva att du har råd. Det kräver lagen.",
+      "law": [
+        "kkl-12"
+      ],
+      "game": "people",
+      "options": [
+        {
+          "id": "0",
+          "label": "Inga"
+        },
+        {
+          "id": "1",
+          "label": "1"
+        },
+        {
+          "id": "2",
+          "label": "2"
+        },
+        {
+          "id": "3+",
+          "label": "3 eller fler"
+        }
+      ],
+      "settings": {
+        "figure": "child",
+        "label": "Barn"
+      }
+    },
+    {
+      "id": "k4-loans",
+      "scene": "budget",
+      "title": "Lån",
+      "subtitle": "och krediter",
+      "question": "Har du lån eller krediter i dag?",
+      "why": "Innan banken ger kredit måste den pröva att du har råd. Det kräver lagen.",
+      "law": [
+        "kkl-12"
+      ],
+      "game": "swipe",
+      "options": [
+        {
+          "id": "ja",
+          "label": "Ja"
+        },
+        {
+          "id": "nej",
+          "label": "Nej"
+        }
+      ],
+      "settings": {}
+    },
+    {
+      "id": "k4-loan-cost",
+      "scene": "budget",
+      "title": "Lån",
+      "subtitle": "Per månad",
+      "question": "Ungefär hur mycket betalar du på lån och krediter per månad?",
+      "why": "Du svarade att du har lån. Då behöver banken veta hur mycket de kostar.",
+      "law": [
+        "kkl-12"
+      ],
+      "game": "dial",
+      "showIf": [
+        {
+          "questionId": "k4-loans",
+          "anyOf": [
+            "ja"
+          ]
+        }
+      ],
+      "options": [
+        {
+          "id": "0-2000",
+          "label": "0–2 000 kr",
+          "short": "0–2k",
+          "min": 0
+        },
+        {
+          "id": "2000-5000",
+          "label": "2 000–5 000 kr",
+          "short": "2k–5k",
+          "min": 2000
+        },
+        {
+          "id": "5000-10000",
+          "label": "5 000–10 000 kr",
+          "short": "5k–10k",
+          "min": 5000
+        },
+        {
+          "id": "10000-20000",
+          "label": "10 000–20 000 kr",
+          "short": "10k–20k",
+          "min": 10000
+        },
+        {
+          "id": "over-20000",
+          "label": "Över 20 000 kr",
+          "short": ">20k",
+          "min": 20000
+        }
+      ],
+      "settings": {
+        "caption": "per månad",
+        "variant": "arc"
+      }
+    }
+  ]
+}

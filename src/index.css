@@ -1,0 +1,193 @@
+@import "tailwindcss";
+@import "./styles/fonts.css";
+@import "./styles/tokens.css";
+@import "./styles/editorial.css";
+@import "./styles/white-label.css";
+@import "./styles/bank.css";
+@import "./styles/kyc.css";
+
+/* Outlinad text (transparent fyllning, tunn kontur). @utility gör att hover:/group-hover: fungerar. */
+@utility text-outline {
+  color: transparent;
+  -webkit-text-stroke: 2px currentColor;
+}
+@utility text-outline-white {
+  color: transparent;
+  -webkit-text-stroke: 2px #fff;
+}
+@utility text-outline-black {
+  color: transparent;
+  -webkit-text-stroke: 2px #000;
+}
+
+/* Tailwind-klasser som pekar på designtokens, t.ex. bg-card, text-muted, text-green, rounded-card */
+@theme inline {
+  --font-sans: var(--font-sans);
+  --color-bg: var(--bg);
+  --color-card: var(--card);
+  --color-text: var(--text);
+  --color-muted: var(--text-muted);
+  --color-faint: var(--text-faint);
+  --color-accent: var(--accent);
+  --color-accent-2: var(--accent-2);
+  --color-green: var(--green);
+  --color-orange: var(--orange);
+  --color-red: var(--red);
+  --radius-card: var(--radius-card);
+  --radius-card-lg: var(--radius-card-lg);
+  --radius-inner: var(--radius-inner);
+}
+
+html,
+body,
+#root {
+  min-height: 100%;
+}
+
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--text);
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+h1,
+h2,
+h3,
+.tracking-tight-apple {
+  letter-spacing: var(--tracking-tight);
+}
+
+/* ---------- Liquid glass (i @layer components så att Tailwind-klasser kan skriva över) ---------- */
+@layer components {
+.glass,
+.glass-strong,
+.glass-pill {
+  position: relative;
+  background: var(--glass-fallback);
+  border: 1px solid var(--glass-border);
+  /* Ljus kant överst och mörkare nedtill ger glaset tjocklek */
+  box-shadow:
+    inset 0 1px 0 var(--glass-edge-top),
+    inset 0 -1px 0 var(--glass-edge-bottom),
+    var(--glass-shadow);
+  isolation: isolate;
+}
+
+@supports ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
+  .glass,
+  .glass-pill {
+    background: var(--glass-bg);
+    -webkit-backdrop-filter: blur(28px) saturate(180%);
+    backdrop-filter: blur(28px) saturate(180%);
+  }
+  .glass-strong {
+    background: var(--glass-bg-strong);
+    -webkit-backdrop-filter: blur(40px) saturate(180%);
+    backdrop-filter: blur(40px) saturate(180%);
+  }
+}
+
+/* Ljusbrytning i kanten: tunn gradientram som är ljusast uppe till vänster */
+.glass::after,
+.glass-strong::after {
+  content: "";
+  position: absolute;
+  inset: -1px;
+  border-radius: inherit;
+  padding: 1px;
+  background: linear-gradient(135deg, var(--glass-rim) 0%, transparent 38%, transparent 62%, var(--glass-rim-soft) 100%);
+  -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+  -webkit-mask-composite: xor;
+  mask: linear-gradient(#000 0 0) content-box exclude, linear-gradient(#000 0 0);
+  pointer-events: none;
+}
+
+/* Mjuk inre glans överst */
+.glass::before,
+.glass-strong::before,
+.glass-pill::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  background: var(--glass-sheen);
+  pointer-events: none;
+  z-index: -1;
+}
+
+.glass,
+.glass-strong {
+  border-radius: var(--radius-card);
+}
+
+.glass-pill {
+  border-radius: var(--radius-pill);
+}
+
+/* Ton under text för bättre kontrast mot glaset */
+.glass-tint {
+  background: var(--glass-tint);
+}
+
+.text-gradient {
+  background: var(--accent-gradient);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  /* Gradienten klipps mot elementets ruta. Extra luft upptill och nedtill så att
+     ringen på Å och svansar på g/j inte klipps bort; negativ marginal behåller layouten. */
+  padding-block: 0.16em 0.08em;
+  margin-block: -0.16em -0.08em;
+  -webkit-box-decoration-break: clone;
+  box-decoration-break: clone;
+}
+
+} /* slut på @layer components */
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+/* ---------- Reglage (används av spelet Slider) ---------- */
+.ake-range {
+  -webkit-appearance: none;
+  appearance: none;
+  height: 8px;
+  border-radius: 999px;
+  background: linear-gradient(90deg, #c98bff 0%, #7c7cff var(--pct, 50%), var(--track) var(--pct, 50%));
+  outline: none;
+  cursor: pointer;
+}
+.ake-range::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  width: 30px;
+  height: 30px;
+  border-radius: 999px;
+  background: #fff;
+  border: 0;
+  box-shadow: 0 4px 16px rgba(10, 6, 40, 0.35), 0 0 0 6px rgba(201, 139, 255, 0.22);
+  transition: transform 0.15s;
+}
+.ake-range:active::-webkit-slider-thumb {
+  transform: scale(1.12);
+}
+.ake-range::-moz-range-thumb {
+  width: 30px;
+  height: 30px;
+  border-radius: 999px;
+  background: #fff;
+  border: 0;
+  box-shadow: 0 4px 16px rgba(10, 6, 40, 0.35), 0 0 0 6px rgba(201, 139, 255, 0.22);
+}
+.ake-range:focus-visible {
+  box-shadow: 0 0 0 3px rgba(201, 139, 255, 0.5);
+}

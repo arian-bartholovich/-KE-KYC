@@ -1,0 +1,16 @@
+{
+  "_info": "Vitmärkning: bankens eget varumärke i kundens app. ÅKE syns bara som 'Drivs av ÅKE'. Byt värdena här för att visa en annan bank.",
+  "name": "Exempelbanken",
+  "logoLetter": "E",
+  "colors": {
+    "brand": "#0B5D4B",
+    "brandInk": "#FFFFFF",
+    "brandSoft": "#E2F0EA",
+    "background": "#F4F3EF",
+    "surface": "#FFFFFF",
+    "ink": "#15201C",
+    "muted": "#5E6A65",
+    "line": "#E0DDD5"
+  },
+  "poweredBy": "Drivs av ÅKE"
+}
